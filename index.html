@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Khánh — Link Hub</title>
+  <meta name="description" content="Portfolio links của Khánh" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a0a0a;           /* nền */
+      --fg:#eaeaea;           /* chữ */
+      --muted:#a1a1aa;        /* phụ */
+      --accent:#00e7ff;       /* màu neon chính */
+      --accent-2:#b026ff;     /* màu neon phụ */
+      --ring:0 0 24px 4px;    /* độ glow */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--fg); background:var(--bg); overflow-x:hidden; 
+    }
+    /* Background động */
+    .backdrop{
+      position:fixed; inset:0; z-index:-1; filter:blur(40px) saturate(130%);
+      background: radial-gradient(1200px 800px at 10% 10%, rgba(0,231,255,0.10), transparent 60%),
+                  radial-gradient(900px 700px at 90% 20%, rgba(176,38,255,0.12), transparent 60%),
+                  radial-gradient(900px 900px at 50% 100%, rgba(255,54,118,0.10), transparent 60%);
+      animation: float 18s linear infinite alternate;
+    }
+    @keyframes float{
+      0%{transform:translateY(-10px)}
+      100%{transform:translateY(10px)}
+    }
+
+    .wrap{max-width:720px; margin:0 auto; padding:64px 20px 96px}
+    header{display:flex; gap:16px; align-items:center;}
+    .avatar{
+      width:84px; height:84px; border-radius:18px; background:#111; position:relative; overflow:hidden;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.04), 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .avatar::after{ /* viền neon chạy */
+      content:""; position:absolute; inset:-2px; border-radius:20px; padding:2px;
+      background: conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--accent));
+      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      animation: spin 6s linear infinite;
+    }
+    @keyframes spin{to{transform:rotate(1turn)}}
+
+    .title{line-height:1.1; margin:0}
+    .title .name{font-family:"Space Grotesk", Inter, sans-serif; font-weight:800; font-size: clamp(28px, 5vw, 44px)}
+    .title .tag{color:var(--muted); font-weight:600; font-size:14px; letter-spacing:.02em}
+
+    /* Typing neon */
+    .typing{display:inline-block; border-right:2px solid var(--accent); white-space:nowrap; overflow:hidden}
+    .glow{ text-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent); }
+    .flicker{ animation: flick 2.2s infinite steps(1); }
+    @keyframes flick{ 0%,19%,22%,63%,64%,70%,100%{opacity:1} 20%,21%,65%,69%{opacity:.35} }
+
+    /* Link buttons */
+    .grid{display:grid; grid-template-columns:1fr; gap:14px; margin-top:28px}
+    .btn{
+      --c: var(--accent);
+      position:relative; display:flex; align-items:center; gap:12px;
+      padding:16px 18px; border-radius:16px; text-decoration:none; color:var(--fg);
+      background:#121212; border:1px solid rgba(255,255,255,0.06);
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,.35);
+    }
+    .btn:hover{ transform: translateY(-2px) scale(1.01); border-color: rgba(255,255,255,0.18);
+      box-shadow: var(--ring) var(--c), 0 20px 40px rgba(0,0,0,.45);
+    }
+    .btn:active{ transform: translateY(0) scale(.99)}
+    .btn .icon{width:22px; height:22px; flex:0 0 22px; filter: drop-shadow(0 0 8px var(--c));}
+    .btn .label{font-weight:700; letter-spacing:.2px}
+    .btn small{color:var(--muted)}
+
+    /* mini badge row */
+    .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+    .chip{background:#121212; border:1px solid rgba(255,255,255,0.08); color:var(--muted);
+      padding:6px 10px; border-radius:999px; font-size:12px}
+
+    footer{margin-top:40px; color:#8b8b8b; font-size:12px}
+    .credits{opacity:.7}
+
+    /* responsive */
+    @media (min-width:700px){ .grid{grid-template-columns:1fr 1fr} }
+  </style>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <main class="wrap">
+    <header>
+      <div class="avatar" aria-hidden="true"></div>
+      <div class="title">
+        <h1 class="name glow flicker">Khánh</h1>
+        <div class="tag"><span id="typing" class="typing"></span></div>
+        <div class="chips">
+          <span class="chip">Graphic Design</span>
+          <span class="chip">Motion / Neon</span>
+          <span class="chip">Street vibe</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="Links chính">
+      <!-- Điền link thật của mày vào href -->
+      <a class="btn" style="--c:#1877f2" href="https://facebook.com/your.username" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.49 17.52 2 12 2S2 6.49 2 12.06C2 17.08 5.66 21.21 10.44 22v-7.01H7.9v-2.93h2.54V9.41c0-2.5 1.49-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.45h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.93h-2.34V22C18.34 21.21 22 17.08 22 12.06z"/></svg>
+        <div>
+          <div class="label">Facebook</div>
+          <small>/your.username</small>
+        </div>
+      </a>
+
+      <a class="btn" style="--c:#000000" href="https://www.threads.net/@your.username" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.476 2 12s4.477 10 10 10 10-4.476 10-10S17.523 2 12 2zm5.31 9.77c-.246-1.68-1.2-3.61-4.02-3.88-1.02-.1-2.02.06-2.96.47l.47 1.74c.67-.27 1.34-.38 2-.33 1.75.12 2.37 1.3 2.53 2.22-1.02-.46-2.17-.56-3.19-.3-1.86.48-3.14 2.02-3.14 3.93 0 2.24 1.68 3.94 4.07 3.94 2.21 0 3.9-1.5 4.35-3.79.07-.37.11-.75.13-1.13.21-1.16.06-2.06-.44-2.87zm-3.8 5.2c-1.22 0-2.01-.83-2.01-1.94 0-1.24.88-2.15 2.12-2.15.93 0 1.55.32 1.95.7 0 .19-.02.38-.06.57-.26 1.31-1.04 2.82-2 2.82z"/></svg>
+        <div>
+          <div class="label">Threads</div>
+          <small>@your.username</small>
+        </div>
+      </a>
+
+      <a class="btn" style="--c:#ff0050" href="https://www.tiktok.com/@your.username" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.8 2h3.02c.2 1.04.73 1.98 1.5 2.75A6.9 6.9 0 0 0 20 6.87v3.02a9.9 9.9 0 0 1-3.68-1.1v6.38c0 3.06-2.48 5.53-5.54 5.53S5.24 18.23 5.24 15.17 7.72 9.64 10.78 9.64c.69 0 1.35.12 1.96.35v3.12a2.78 2.78 0 0 0-1.96-.82c-1.53 0-2.78 1.25-2.78 2.78s1.25 2.78 2.78 2.78 2.78-1.25 2.78-2.78V2z"/></svg>
+        <div>
+          <div class="label">TikTok</div>
+          <small>@your.username</small>
+        </div>
+      </a>
+
+      <a class="btn" style="--c:#e1306c" href="https://www.instagram.com/your.username" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 .001 10.001A5 5 0 0 0 12 7zm6.5-.75a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zM12 9a3 3 0 1 1-.001 6.001A3 3 0 0 1 12 9z"/></svg>
+        <div>
+          <div class="label">Instagram</div>
+          <small>@your.username</small>
+        </div>
+      </a>
+
+      <a class="btn" style="--c:#1da1f2" href="mailto:youremail@example.com" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6zm2 0 8 6 8-6H4zm16 12V8l-8 6-8-6v10h16z"/></svg>
+        <div>
+          <div class="label">Email</div>
+          <small>youremail@example.com</small>
+        </div>
+      </a>
+    </section>
+
+    <footer>
+      <div class="credits">© <span id="year"></span> Khánh. Built on GitHub Pages.</div>
+    </footer>
+  </main>
+
+  <script>
+    // typing effect
+    const el = document.getElementById('typing');
+    const words = [
+      'Graphic Designer',
+      'Content Creator',
+      'Street / Neon Vibes',
+    ];
+    let i=0, j=0, deleting=false;
+    function type(){
+      const curr = words[i];
+      if(!deleting){
+        el.textContent = curr.slice(0, j++);
+        if(j===curr.length+6){ deleting=true; }
+      } else {
+        el.textContent = curr.slice(0, j--);
+        if(j===0){ deleting=false; i=(i+1)%words.length; }
+      }
+      setTimeout(type, deleting?40:80);
+    }
+    type();
+
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
